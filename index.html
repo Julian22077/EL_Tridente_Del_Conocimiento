@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>El Tridente del conocimiento</title>
+  <style>
+    /* ===== CSS ORIGINAL ===== */
+    /* Aquí pego exactamente el CSS que me pasaste */
+    /* Ejemplo: */
+   body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+/* ===========================
+   ESTILO DE SECCIONES
+   =========================== */
+section {
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 15px;
+    max-width: 900px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Colores temáticos por sección */
+#futbol {
+    background: linear-gradient(135deg, #27ae60, #145a32);
+}
+
+#basket {
+    background: linear-gradient(135deg, #e67e22, #7e2d07);
+}
+
+#videojuegos {
+    background: linear-gradient(135deg, #8e44ad, #4a235a);
+}
+
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+}
+
+/* ===========================
+   ESTILO DE PREGUNTAS
+   =========================== */
+.pregunta {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pregunta:hover {
+    transform: scale(1.02);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.pregunta p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+/* Imágenes de siluetas */
+.pregunta img {
+    display: block;
+    max-width: 300px;
+    margin: 10px auto;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+/* ===========================
+   LISTA DE OPCIONES
+   =========================== */
+.pregunta ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pregunta li {
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.pregunta li:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(5px);
+}
+
+/* ===========================
+   AUDIO
+   =========================== */
+audio {
+    margin: 10px 0;
+    width: 100%;
+    border-radius: 5px;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+    section {
+        margin: 10px;
+        padding: 15px;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+/* Estilo general para las preguntas */
+
+
+/* Lista de opciones */
+.pregunta ul {
+    list-style: none;
+    padding: 0;
+}
+
+
+
+/* Correcta: verde */
+.pregunta li.correct {
+    background: #27ae60 !important;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Incorrecta: rojo */
+.pregunta li.incorrect {
+    background: #c0392b !important;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Mensaje de resultado */
+.resultado {
+    margin-top: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* Botón de reintento */
+.reintentar {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    background: #3498db;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.reintentar:hover {
+    background: #2980b9;
+}
+
+  </style>
+</head>
+<body>
+
+  <h1>El Tridente del conocimiento<br>⚽🏀🎮</h1>
+
+  <!-- =======================
+       SECCIÓN: FÚTBOL
+       ======================= -->
+  <section id="futbol">
+    <h2>⚽ Fútbol</h2>
+
+    <!-- SILUETAS -->
+    <div class="pregunta tipo-silueta" data-correct="3">
+      <p>¿Quién es este jugador? </p>
+      <img src="kaka.jpg" alt="Silueta jugador 1">
+      <ul>
+        <li>Rudi Voller</li>
+        <li>Cristiano Ronaldo</li>
+        <li>Ricardo Kaká</li>
+        <li>Marco van Basten</li>
+      </ul>
+    </div>
+
+    <div class="pregunta tipo-silueta" data-correct="4">
+      <p>¿Quién es este jugador? </p>
+      <img src="lampard.jpg" alt="Silueta jugador 2">
+      <ul>
+        <li>Augustine Okocha</li>
+        <li>Carlos Alberto Torres</li>
+        <li>Ruud van Nistelrroy</li>
+        <li>Frank Lampard</li>
+      </ul>
+    </div>
+
+    <!-- AUDIO -->
+    <div class="pregunta tipo-audio" data-correct="1">
+      <p>Escucha el audio y responde, ¿Contra que equipo fue este gol? </p>
+      <audio controls>
+        <source src="benzemaaaaa.mp3" type="audio/mpeg">
+      </audio>
+      <ul>
+        <li>PSG</li>
+        <li>Liverpool</li>
+        <li>Chelsea</li>
+        <li>Barcelona</li>
+      </ul>
+    </div>
+
+    <div class="pregunta tipo-audio" data-correct="2">
+      <p>Escucha el audio y responde ¿Contra que equipo fue este gol?</p>
+      <audio controls>
+        <source src="ronaldooooo.mp3" type="audio/mpeg">
+      </audio>
+      <ul>
+        <li>Croacia</li>
+        <li>España</li>
+        <li>Francia</li>
+        <li>Alemania</li>
+      </ul>
+    </div>
+
+    <!-- PREGUNTAS DE TEXTO -->
+    <div class="pregunta tipo-texto" data-correct="3">
+      <p>Exjuagdor Frances, ganador del balón de oro en 1991, jugó en el Bayern Munich, ¿Quién es?</p>
+      <ul>
+        <li>Lothar Matthäus</li>
+        <li>Maldini</li>
+        <li>Jean-Pierre Papin</li>
+        <li>Gullit</li>
+      </ul>
+    </div>
+
+    <div class="pregunta tipo-texto" data-correct="2">
+      <p>Exjugador de Paises Bajos, ganador del balón de oro en tres ocasiones: 1971-1973 y 1974, fue entrenador del Barcelona, ¿Quién es?</p>
+      <ul>
+        <li>Gerd Muller</li>
+        <li>Johan Cruyff</li>
+        <li>Franz Beckenbauer</li>
+        <li>Pelé</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =======================
+       SECCIÓN: BASKET
+       ======================= -->
+  <section id="basket">
+    <h2>🏀 Basket</h2>
+
+    <!-- SILUETAS -->
+    <div class="pregunta tipo-silueta" data-correct="1">
+      <p>¿Quién es este jugador? </p>
+      <img src="O8ULFJ.jpg"   alt="Silueta jugador 1">
+      <ul>
+        <li>Stephen Curry</li>
+        <li>Lebron James</li>
+        <li>Dikembe Mutombo</li>
+        <li>Antony Davis</li>
+      </ul>
+    </div>
+
+    <div class="pregunta tipo-silueta" data-correct="3">
+      <p>¿Quién es este jugador? </p>
+      <img src="km.jpg" alt="Silueta jugador 2">
+      <ul>
+        <li>Jared McCain</li>
+        <li>Karl-Antony Towns</li>
+        <li>Karl Malone</li>
+        <li>Karem Abdul-Jabbar</li>
+      </ul>
+    </div>
+
+    <!-- AUDIO -->
+    <div class="pregunta tipo-audio" data-correct="4">
+      <p>Escucha el audio y responde, ¿Contra que equipo fue este tiro?</p>
+      <audio controls>
+        <source src="shot by curry.mp3" type="audio/mpeg">
+      </audio>
+      <ul>
+        <li>Nets</li>
+        <li>Lakers</li>
+        <li>Miami Heat</li>
+        <li>OKC</li>
+      </ul>
+    </div>
+
+    <div class="pregunta tipo-audio" data-correct="2">
+      <p>Escucha el audio y responde, ¿Contra que equipo fue este tiro?</p>
+      <audio controls>
+        <source src="lennard game winner.mp3" type="audio/mpeg">
+      </audio>
+      <ul>
+        <li>Warriors</li>
+        <li>Sixers</li>
+        <li>Orlando Magic</li>
+        <li>Hawks</li>
+      </ul>
+    </div>
+
+    <!-- PREGUNTAS DE TEXTO -->
+    <div class="pregunta tipo-texto" data-correct="2">
+      <p>Exjuagdor iconico de los sixers, ganador del mpv y 16 veces nominado al all star, mejor conocido como Dr. J, ¿Quién es?</p>
+      <ul>
+        <li>Magic Jhonson</li>
+        <li>Julius Erving</li>
+        <li>Larry Bird</li>
+        <li>Bill Walton</li>
+      </ul>
+    </div>
+
+    <div class="pregunta tipo-texto" data-correct="3">
+      <p>Exjugaor icónico de los Sixers y Suns, ganador del mpv en 1993 y 11 veces nominado al all star, ¿Quién es?</p>
+      <ul>
+        <li>John Stockton </li>
+        <li>Michael Jordan</li>
+        <li>Charles Barkley </li>
+        <li>Isiah Thomas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =======================
+       SECCIÓN: VIDEOJUEGOS
+       ======================= -->
+  <section id="videojuegos">
+    <h2>🎮 Videojuegos</h2>
+
+    <!-- SILUETAS -->
+    <div class="pregunta tipo-silueta" data-correct="4">
+      <p>¿Qué personaje es este? </p>
+      <img src="kratos.png" alt="Silueta personaje 1">
+      <ul>
+        <li>Johnny Cage</li>
+        <li>Crash Bandicoot</li>
+        <li>Sub-Zero</li>
+        <li>Kratos</li>
+      </ul>
+    </div>
+
+    <div class="pregunta tipo-silueta" data-correct="1">
+      <p>¿Qué personaje es este?</p>
+      <img src="halo-3-master-chief.png" alt="Silueta personaje 2">
+      <ul>
+        <li>Master Chief</li>
+        <li>Joseph Seed</li>
+        <li>Super Mario</li>
+        <li>Lara Croft</li>
+      </ul>
+    </div>
+
+    <!-- AUDIO -->
+    <div class="pregunta tipo-audio" data-correct="3">
+      <p>Escucha el audio y responde, ¿Que personaje de los videojuegos dice esto?</p>
+      <audio controls>
+        <source src="get over here.mp3" type="audio/mpeg">
+      </audio>
+      <ul>
+        <li>Solid Snake</li>
+        <li>Kirby</li>
+        <li>Scorpion</li>
+        <li>Luigi</li>
+      </ul>
+    </div>
+
+    <div class="pregunta tipo-audio" data-correct="3">
+      <p>Escucha el audio y responde, ¿Que personaje de los videojuegos dice esto?</p>
+      <audio controls>
+        <source src="i guess im afraid.mp3" type="audio/mpeg">
+      </audio>
+      <ul>
+        <li>Geralt de Rivia</li>
+        <li>Link</li>
+        <li>Arthur Morgan</li>
+        <li>Nathan Drake</li>
+      </ul>
+    </div>
+
+    <!-- PREGUNTAS DE TEXTO -->
+    <div class="pregunta tipo-texto" data-correct="2">
+      <p>¿Quién es el personaje de videojuegos más famoso de todos los tiempos?</p>
+      <ul>
+        <li>Pikachu</li>
+        <li>Mario</li>
+        <li>Superman</li>
+        <li>Sonic</li>
+      </ul>
+    </div>
+
+    <div class="pregunta tipo-texto" data-correct="1">
+      <p>¿Cuál es el videojuego más caro de todos los tiempos?</p>
+      <ul>
+        <li>Grand Theft Auto V</li>
+        <li>Super Mario</li>
+        <li>Minecraft</li>
+        <li>Pokemon</li>
+      </ul>
+    </div>
+  </section>
+
+  <script>
+    /* ===== JS ORIGINAL ===== */
+    (function(){
+      document.addEventListener('DOMContentLoaded', initQuiz);
+
+      function initQuiz(){
+        const questions = document.querySelectorAll('.pregunta');
+        questions.forEach(setupQuestion);
+      }
+
+      function setupQuestion(container){
+        const list = container.querySelector('ul');
+        if(!list) return;
+        const items = Array.from(list.querySelectorAll('li'));
+        if(items.length===0) return;
+
+        const total = items.length;
+        let correctIndex = 0;
+        const attr = container.getAttribute('data-correct');
+        if(attr){
+          const n = parseInt(attr, 10);
+          if(!isNaN(n) && n>=1 && n<=total){
+            correctIndex = n - 1;
+          } else {
+            const wanted = attr.trim().toLowerCase();
+            const byText = items.findIndex(li => li.textContent.trim().toLowerCase() === wanted);
+            if(byText !== -1) correctIndex = byText;
+          }
+        }
+        container.dataset._correctIndex = String(correctIndex);
+
+        items.forEach((li, idx)=>{
+          li.setAttribute('role', 'button');
+          li.setAttribute('tabindex', '0');
+          li.dataset.index = String(idx+1);
+          li.addEventListener('click', ()=> select(container, idx));
+          li.addEventListener('keydown', (e)=>{
+            if(e.key==='Enter' || e.key===' '){ e.preventDefault(); select(container, idx); }
+            if(/^[1-9]$/.test(e.key)){
+              const n = parseInt(e.key,10)-1; if(n>=0 && n<items.length) select(container, n);
+            }
+          });
+        });
+
+        let result = container.querySelector('.resultado');
+        if(!result){
+          result = document.createElement('div');
+          result.className = 'resultado';
+          container.appendChild(result);
+        }
+
+        let retry = container.querySelector('.reintentar');
+        if(!retry){
+          retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'reintentar';
+          retry.textContent = 'Reintentar';
+          retry.addEventListener('click', ()=> resetQuestion(container));
+          container.appendChild(retry);
+        }
+      }
+
+      function select(container, idx){
+        if(container.classList.contains('answered')) return;
+        const items = Array.from(container.querySelectorAll('ul > li'));
+        const correct = parseInt(container.dataset._correctIndex || '0', 10);
+
+        items.forEach(li=>li.classList.remove('correct','incorrect'));
+
+        if(idx === correct){
+          items[idx].classList.add('correct');
+          show(container, '✅ ¡Correcto!');
+        } else {
+          items[idx].classList.add('incorrect');
+          if(items[correct]) items[correct].classList.add('correct');
+          const correctText = items[correct]?.textContent?.trim() || '';
+          show(container, `❌ Incorrecto. Respuesta: ${correctText}`);
+        }
+
+        container.classList.add('answered');
+      }
+
+      function resetQuestion(container){
+        const items = Array.from(container.querySelectorAll('ul > li'));
+        items.forEach(li=>li.classList.remove('correct','incorrect'));
+        container.classList.remove('answered');
+        show(container, '');
+      }
+
+      function show(container, msg){
+        const r = container.querySelector('.resultado');
+        if(r) r.textContent = msg;
+      }
+    })();
+  </script>
+</body>
+</html>
